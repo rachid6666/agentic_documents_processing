@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 from collections.abc import AsyncIterator
@@ -270,6 +271,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             service.store.path(document.original_pdf_key),
             media_type="application/pdf",
             headers={"Content-Disposition": "inline", "X-Content-Type-Options": "nosniff"},
+        )
+
+    @app.get("/api/documents/{document_id}/pdf-preview", dependencies=[Depends(authorize)])
+    def pdf_preview(document_id: str) -> JSONResponse:
+        document = service.document(document_id)
+        # JSON keeps browser download handlers from taking over the embedded preview.
+        data = base64.b64encode(service.store.read(document.original_pdf_key)).decode("ascii")
+        return JSONResponse(
+            {"data": data},
+            headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
         )
 
     @app.get(

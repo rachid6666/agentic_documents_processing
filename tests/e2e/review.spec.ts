@@ -48,6 +48,55 @@ test("saved sections and cross-page paragraphs navigate without invoking a model
   expect(failures).toEqual([]);
 });
 
+test("PDF preview survives browser interception of PDF responses", async ({
+  page,
+}) => {
+  await page.route("**/api/documents/*/pdf*", async (route) => {
+    const response = await route.fetch();
+    if (
+      ["application/pdf", "application/octet-stream"].some((type) =>
+        response.headers()["content-type"]?.startsWith(type),
+      )
+    ) {
+      await route.fulfill({ status: 204, body: "" });
+      return;
+    }
+    await route.fulfill({ response });
+  });
+  await page.goto("/");
+  await expect(page.locator(".react-pdf__Page__canvas")).toBeVisible();
+  await page
+    .getByRole("treeitem", { name: "2.2 Service Credits", exact: true })
+    .click();
+  await expect(
+    page.getByRole("spinbutton", { name: "PDF page number" }),
+  ).toHaveValue("2");
+  await expect(
+    page.locator('.react-pdf__Page[data-page-number="2"] canvas'),
+  ).toBeVisible();
+  await expect(page.locator(".source-highlight")).toHaveCount(1);
+});
+
+test("an empty PDF response can be retried in the source pane", async ({
+  page,
+}) => {
+  let emptyResponse = true;
+  await page.route("**/api/documents/*/pdf*", async (route) => {
+    if (emptyResponse) {
+      await route.fulfill({ status: 204, body: "" });
+      return;
+    }
+    await route.continue();
+  });
+  await page.goto("/");
+  await expect(
+    page.getByText("The original PDF response was empty or invalid."),
+  ).toBeVisible();
+  emptyResponse = false;
+  await page.getByRole("button", { name: "Retry PDF preview" }).click();
+  await expect(page.locator(".react-pdf__Page__canvas")).toBeVisible();
+});
+
 test("table, image, search, resizing, and export remain usable", async ({
   page,
 }) => {

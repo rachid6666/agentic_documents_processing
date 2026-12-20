@@ -123,6 +123,29 @@ def test_fixture_navigation_performs_no_model_calls(application: Any) -> None:
     assert client.get(f"/api/documents/{document_id}/pdf").content.startswith(b"%PDF")
 
 
+def test_pdf_preview_preserves_original_bytes_and_ranges(application: Any) -> None:
+    client, service = application
+    document_id = "doc_synthetic_msa_v1"
+    original = service.store.read(service.document(document_id).original_pdf_key)
+    endpoint = f"/api/documents/{document_id}/pdf"
+    response = client.get(endpoint)
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/pdf"
+    assert response.content == original
+
+    preview = client.get(endpoint + "-preview")
+    assert preview.status_code == 200
+    assert preview.headers["content-type"] == "application/json"
+    assert preview.headers["cache-control"] == "no-store"
+    assert preview.headers["x-content-type-options"] == "nosniff"
+    assert base64.b64decode(preview.json()["data"], validate=True) == original
+
+    partial = client.get(endpoint, headers={"Range": "bytes=0-7"})
+    assert partial.status_code == 206
+    assert partial.content == original[:8]
+    assert partial.headers["content-range"] == f"bytes 0-7/{len(original)}"
+
+
 def test_deterministic_run_is_persisted_and_idempotent(application: Any) -> None:
     client, service = application
     body = {"profile_id": "qwen_local", "mode": "deterministic", "idempotency_key": "repeat-submit"}
@@ -219,6 +242,11 @@ def test_authorization_and_document_ownership(tmp_path: Path) -> None:
     )
     with TestClient(app) as client:
         assert client.get("/api/documents").status_code == 401
+        preview = "/api/documents/doc_synthetic_msa_v1/pdf-preview"
+        assert client.get(preview).status_code == 401
+        assert (
+            client.get(preview, headers={"Authorization": "Bearer test-access"}).status_code == 200
+        )
         assert (
             client.get(
                 "/api/documents", headers={"Authorization": "Bearer test-access"}

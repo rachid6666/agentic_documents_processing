@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import type { PDFPageProxy } from "pdfjs-dist";
 import {
@@ -41,15 +41,58 @@ export default function PdfPane({
   const [pdfPage, setPdfPage] = useState<PDFPageProxy | null>(null);
   const [width, setWidth] = useState(440);
   const [error, setError] = useState("");
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [source, setSource] = useState<{
+    documentId: string;
+    file: Blob;
+  } | null>(null);
   const container = useRef<HTMLDivElement>(null);
   const selected = fragments[fragmentIndex];
-  const file = useMemo(
-    () => ({
-      url: `/api/documents/${documentId}/pdf`,
-      httpHeaders: authHeaders(),
-    }),
-    [documentId],
-  );
+  const file = source?.documentId === documentId ? source.file : null;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setSource(null);
+    setError("");
+    async function loadSource() {
+      try {
+        const response = await fetch(
+          `/api/documents/${documentId}/pdf-preview`,
+          {
+            headers: { ...authHeaders(), Accept: "application/json" },
+            cache: "no-store",
+            signal: controller.signal,
+          },
+        );
+        if (!response.ok) {
+          throw new Error(
+            `The original PDF could not be loaded (HTTP ${response.status}).`,
+          );
+        }
+        const payload: { data?: string } | null = await response
+          .json()
+          .catch(() => null);
+        if (!payload?.data) {
+          throw new Error("The original PDF response was empty or invalid.");
+        }
+        const bytes = Uint8Array.from(atob(payload.data), (character) =>
+          character.charCodeAt(0),
+        );
+        const file = new Blob([bytes], { type: "application/pdf" });
+        if (!controller.signal.aborted) setSource({ documentId, file });
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setError(
+            error instanceof Error
+              ? error.message
+              : "The original PDF could not be loaded.",
+          );
+        }
+      }
+    }
+    void loadSource();
+    return () => controller.abort();
+  }, [documentId, loadAttempt]);
 
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) =>
@@ -64,7 +107,6 @@ export default function PdfPane({
   }, [fragments]);
   useEffect(() => {
     setPageIndex(0);
-    setError("");
     setPdfPage(null);
   }, [documentId]);
 
@@ -201,11 +243,23 @@ export default function PdfPane({
         {error ? (
           <div className="empty-state">
             <FileSearch size={30} />
-            <p>{error}</p>
+            <p role="alert">{error}</p>
+            <button
+              className="secondary-button"
+              onClick={() => setLoadAttempt((attempt) => attempt + 1)}
+            >
+              Retry PDF preview
+            </button>
           </div>
+        ) : !file ? (
+          <div className="loading-state">Loading source PDF…</div>
         ) : (
           <Document
+            key={documentId}
             file={file}
+            onSourceError={() =>
+              setError("The original PDF could not be read.")
+            }
             onLoadError={() =>
               setError("The original PDF could not be loaded.")
             }
