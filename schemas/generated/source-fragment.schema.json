@@ -1,0 +1,334 @@
+{
+  "$defs": {
+    "BoundingBox": {
+      "additionalProperties": false,
+      "description": "Axis-aligned box in canonical PDF points with a top-left origin.",
+      "properties": {
+        "x0": {
+          "minimum": 0,
+          "title": "X0",
+          "type": "number"
+        },
+        "x1": {
+          "exclusiveMinimum": 0,
+          "title": "X1",
+          "type": "number"
+        },
+        "y0": {
+          "minimum": 0,
+          "title": "Y0",
+          "type": "number"
+        },
+        "y1": {
+          "exclusiveMinimum": 0,
+          "title": "Y1",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x0",
+        "y0",
+        "x1",
+        "y1"
+      ],
+      "title": "BoundingBox",
+      "type": "object"
+    },
+    "MappingPrecision": {
+      "enum": [
+        "exact",
+        "approximate",
+        "section_only",
+        "page_only",
+        "unresolved"
+      ],
+      "title": "MappingPrecision",
+      "type": "string"
+    },
+    "OriginalCoordinates": {
+      "additionalProperties": false,
+      "description": "Optional raw extractor coordinates retained for debugging and alignment.",
+      "properties": {
+        "coordinate_system": {
+          "minLength": 1,
+          "title": "Coordinate System",
+          "type": "string"
+        },
+        "provider": {
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "raw_bbox": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Raw Bbox",
+          "type": "array"
+        },
+        "raw_payload": {
+          "additionalProperties": true,
+          "title": "Raw Payload",
+          "type": "object"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "coordinate_system",
+        "unit",
+        "raw_bbox"
+      ],
+      "title": "OriginalCoordinates",
+      "type": "object"
+    },
+    "PageFrame": {
+      "additionalProperties": false,
+      "description": "Unrotated CropBox dimensions and display rotation for one PDF page.",
+      "properties": {
+        "crop_origin_x_pt": {
+          "default": 0,
+          "title": "Crop Origin X Pt",
+          "type": "number"
+        },
+        "crop_origin_y_pt": {
+          "default": 0,
+          "title": "Crop Origin Y Pt",
+          "type": "number"
+        },
+        "height_pt": {
+          "exclusiveMinimum": 0,
+          "title": "Height Pt",
+          "type": "number"
+        },
+        "origin": {
+          "const": "top_left",
+          "default": "top_left",
+          "title": "Origin",
+          "type": "string"
+        },
+        "pdf_user_unit": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "title": "Pdf User Unit",
+          "type": "number"
+        },
+        "rotation_degrees": {
+          "default": 0,
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "title": "Rotation Degrees",
+          "type": "integer"
+        },
+        "unit": {
+          "const": "pt",
+          "default": "pt",
+          "title": "Unit",
+          "type": "string"
+        },
+        "width_pt": {
+          "exclusiveMinimum": 0,
+          "title": "Width Pt",
+          "type": "number"
+        }
+      },
+      "required": [
+        "width_pt",
+        "height_pt"
+      ],
+      "title": "PageFrame",
+      "type": "object"
+    }
+  },
+  "$id": "https://example.invalid/agentic-doc-correction/source-fragment.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "alignment_method": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Alignment Method"
+    },
+    "bbox": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BoundingBox"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "document_id": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "fragment_id": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+      "title": "Fragment Id",
+      "type": "string"
+    },
+    "line_end": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Line End"
+    },
+    "line_start": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Line Start"
+    },
+    "mapping_precision": {
+      "$ref": "#/$defs/MappingPrecision"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "original_coordinates": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OriginalCoordinates"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "original_text_end": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Original Text End"
+    },
+    "original_text_start": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Original Text Start"
+    },
+    "page_frame": {
+      "$ref": "#/$defs/PageFrame"
+    },
+    "page_index": {
+      "minimum": 0,
+      "title": "Page Index",
+      "type": "integer"
+    },
+    "printed_page_label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Printed Page Label"
+    },
+    "source_block_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 3,
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Block Id"
+    },
+    "text_excerpt": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Text Excerpt"
+    },
+    "unresolved_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unresolved Reason"
+    }
+  },
+  "required": [
+    "fragment_id",
+    "document_id",
+    "page_index",
+    "page_frame",
+    "mapping_precision"
+  ],
+  "title": "SourceFragment",
+  "type": "object"
+}

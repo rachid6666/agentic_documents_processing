@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=75,<76"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-document-correction"
+version = "0.1.0"
+description = "Evidence-backed document correction and PDF review with bounded model calls."
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "jsonschema>=4.23,<5",
+  "pydantic>=2.10,<3",
+  "PyYAML>=6.0,<7",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "httpx>=0.28,<1",
+  "python-multipart>=0.0.20,<1",
+  "python-dotenv>=1,<2",
+  "SQLAlchemy>=2.0,<3",
+  "psycopg[binary]>=3.2,<4",
+  "redis>=5,<8",
+  "rq>=2.3,<3",
+  "langgraph>=1,<2",
+  "pypdf>=5,<7",
+  "pypdfium2>=4.30,<6",
+]
+
+[project.optional-dependencies]
+local = ["docling==2.154.0"]
+dev = [
+  "mypy>=1.14,<2",
+  "Pillow>=11,<13",
+  "pytest>=8.3,<9",
+  "ruff>=0.9,<1",
+  "reportlab>=4.4,<5",
+  "pypdf>=5,<7",
+  "pypdfium2>=4.30,<6",
+  "types-PyYAML>=6,<7",
+  "types-jsonschema>=4,<5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agentic_doc_correction = ["py.typed"]
+
+[tool.pytest.ini_options]
+addopts = "-q --strict-config --strict-markers"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["schemas/generated"]
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+files = ["src", "tools", "tests"]
+plugins = ["pydantic.mypy"]
+check_untyped_defs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["reportlab.*", "pypdfium2.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["docling.*", "docling_core.*", "numpy", "numpy.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+follow_imports_for_stubs = true

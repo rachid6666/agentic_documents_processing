@@ -1,0 +1,23 @@
+{
+  "name": "agentic-document-correction-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/review"
+  ],
+  "description": "Offline TypeScript checks for generated frontend contracts",
+  "scripts": {
+    "typecheck": "tsc --project schemas/tsconfig.json && tsc --project apps/review/tsconfig.json",
+    "dev": "npm run dev --workspace apps/review",
+    "build": "npm run build --workspace apps/review",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "^24.0.0",
+    "prettier": "^3.6.0",
+    "@playwright/test": "^1.56.0",
+    "vitest": "^3.2.0"
+  }
+}

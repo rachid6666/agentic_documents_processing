@@ -1,0 +1,3 @@
+interface:
+  display_name: "Evaluate Correction"
+  short_description: "Evaluate preservation, mapping quality, and reproducible costs."

@@ -1,0 +1,309 @@
+{
+  "base_revision_id": "rev_synthetic_raw_v1",
+  "created_at": "2026-11-28T10:03:00Z",
+  "document_id": "doc_synthetic_msa_v1",
+  "model_call_ids": [],
+  "operations": [
+    {
+      "audit": null,
+      "base_revision_id": "rev_synthetic_raw_v1",
+      "created_at": "2026-11-28T10:03:00Z",
+      "document_id": "doc_synthetic_msa_v1",
+      "edit_type": "remove_page_furniture",
+      "evidence": [
+        {
+          "block_ids": [
+            "blk_page1_header",
+            "blk_page1_footer",
+            "blk_page2_header",
+            "blk_page2_footer"
+          ],
+          "evidence_id": "ev_remove_page_furniture",
+          "excerpt": null,
+          "rationale": "The same header and page-specific footer text repeat outside the body.",
+          "section_ids": [],
+          "source_fragment_ids": [
+            "frag_page1_header",
+            "frag_page1_footer",
+            "frag_page2_header",
+            "frag_page2_footer"
+          ]
+        }
+      ],
+      "idempotency_key": "7ab1dc7bd1fbf43e7b71cf2e49331c7ea33db42e6111ca297ab5a012a218af3a",
+      "operation_id": "op_remove_page_furniture",
+      "operation_version": "1.0.0",
+      "payload": {
+        "block_ids": [
+          "blk_page1_header",
+          "blk_page1_footer",
+          "blk_page2_header",
+          "blk_page2_footer"
+        ],
+        "edit_type": "remove_page_furniture",
+        "reason_code": "mixed_page_furniture"
+      },
+      "preconditions": {
+        "expected_content_sha256": "c113631842f4476d1b8d1f72b986cf2a4424241edd52e9bd9d2790c8a993871e",
+        "required_block_ids": [
+          "blk_page1_header",
+          "blk_page1_footer",
+          "blk_page2_header",
+          "blk_page2_footer"
+        ],
+        "required_section_ids": [],
+        "required_source_fragment_ids": [
+          "frag_page1_header",
+          "frag_page1_footer",
+          "frag_page2_header",
+          "frag_page2_footer"
+        ]
+      },
+      "proposed_operation_id": null,
+      "result_revision_id": "rev_synthetic_corrected_v1",
+      "sequence": 0,
+      "status": "applied"
+    },
+    {
+      "audit": null,
+      "base_revision_id": "rev_synthetic_raw_v1",
+      "created_at": "2026-11-28T10:03:00Z",
+      "document_id": "doc_synthetic_msa_v1",
+      "edit_type": "set_heading_level",
+      "evidence": [
+        {
+          "block_ids": [
+            "blk_s2_heading"
+          ],
+          "evidence_id": "ev_fix_section_2_heading",
+          "excerpt": "### 2. Fees and Payment",
+          "rationale": "The numbered level-2 section begins halfway through the source page.",
+          "section_ids": [],
+          "source_fragment_ids": [
+            "frag_s2_heading"
+          ]
+        }
+      ],
+      "idempotency_key": "28830c9eec6e7461933c5e8eb6426148fe8493e6dbe603ecc3c91a062fba4f17",
+      "operation_id": "op_fix_section_2_heading",
+      "operation_version": "1.0.0",
+      "payload": {
+        "block_id": "blk_s2_heading",
+        "edit_type": "set_heading_level",
+        "new_level": 2,
+        "old_level": 3
+      },
+      "preconditions": {
+        "expected_content_sha256": "c113631842f4476d1b8d1f72b986cf2a4424241edd52e9bd9d2790c8a993871e",
+        "required_block_ids": [
+          "blk_s2_heading"
+        ],
+        "required_section_ids": [],
+        "required_source_fragment_ids": [
+          "frag_s2_heading"
+        ]
+      },
+      "proposed_operation_id": null,
+      "result_revision_id": "rev_synthetic_corrected_v1",
+      "sequence": 1,
+      "status": "applied"
+    },
+    {
+      "audit": null,
+      "base_revision_id": "rev_synthetic_raw_v1",
+      "created_at": "2026-11-28T10:03:00Z",
+      "document_id": "doc_synthetic_msa_v1",
+      "edit_type": "set_heading_level",
+      "evidence": [
+        {
+          "block_ids": [
+            "blk_s21_heading"
+          ],
+          "evidence_id": "ev_fix_section_2_1_heading",
+          "excerpt": "#### 2.1 Payment Timing",
+          "rationale": "The numbered subsection is one level below section 2.",
+          "section_ids": [],
+          "source_fragment_ids": [
+            "frag_s21_heading"
+          ]
+        }
+      ],
+      "idempotency_key": "c7441b57b72950a5c021b7c3547f3e8f811499fbfc5f37f278639cab5d2fa32a",
+      "operation_id": "op_fix_section_2_1_heading",
+      "operation_version": "1.0.0",
+      "payload": {
+        "block_id": "blk_s21_heading",
+        "edit_type": "set_heading_level",
+        "new_level": 3,
+        "old_level": 4
+      },
+      "preconditions": {
+        "expected_content_sha256": "c113631842f4476d1b8d1f72b986cf2a4424241edd52e9bd9d2790c8a993871e",
+        "required_block_ids": [
+          "blk_s21_heading"
+        ],
+        "required_section_ids": [],
+        "required_source_fragment_ids": [
+          "frag_s21_heading"
+        ]
+      },
+      "proposed_operation_id": null,
+      "result_revision_id": "rev_synthetic_corrected_v1",
+      "sequence": 2,
+      "status": "applied"
+    },
+    {
+      "audit": null,
+      "base_revision_id": "rev_synthetic_raw_v1",
+      "created_at": "2026-11-28T10:03:00Z",
+      "document_id": "doc_synthetic_msa_v1",
+      "edit_type": "set_heading_level",
+      "evidence": [
+        {
+          "block_ids": [
+            "blk_s22_heading"
+          ],
+          "evidence_id": "ev_fix_section_2_2_heading",
+          "excerpt": "#### 2.2 Service Credits",
+          "rationale": "The numbered subsection is one level below section 2.",
+          "section_ids": [],
+          "source_fragment_ids": [
+            "frag_s22_heading"
+          ]
+        }
+      ],
+      "idempotency_key": "2dada7669c712fd31f595cb24604c182e7db0692383e10440e9102990b230df6",
+      "operation_id": "op_fix_section_2_2_heading",
+      "operation_version": "1.0.0",
+      "payload": {
+        "block_id": "blk_s22_heading",
+        "edit_type": "set_heading_level",
+        "new_level": 3,
+        "old_level": 4
+      },
+      "preconditions": {
+        "expected_content_sha256": "c113631842f4476d1b8d1f72b986cf2a4424241edd52e9bd9d2790c8a993871e",
+        "required_block_ids": [
+          "blk_s22_heading"
+        ],
+        "required_section_ids": [],
+        "required_source_fragment_ids": [
+          "frag_s22_heading"
+        ]
+      },
+      "proposed_operation_id": null,
+      "result_revision_id": "rev_synthetic_corrected_v1",
+      "sequence": 3,
+      "status": "applied"
+    },
+    {
+      "audit": null,
+      "base_revision_id": "rev_synthetic_raw_v1",
+      "created_at": "2026-11-28T10:03:00Z",
+      "document_id": "doc_synthetic_msa_v1",
+      "edit_type": "merge_blocks",
+      "evidence": [
+        {
+          "block_ids": [
+            "blk_s2_notice_p1",
+            "blk_s2_notice_p2"
+          ],
+          "evidence_id": "ev_merge_split_paragraph",
+          "excerpt": "Invoices are deemed received on the Business Day they are delivered, and payment is due within | thirty (30) calendar days of receipt, unless the invoice is disputed in good faith.",
+          "rationale": "The first block ends without punctuation and the next page completes the same sentence.",
+          "section_ids": [],
+          "source_fragment_ids": [
+            "frag_s2_notice_p1",
+            "frag_s2_notice_p2"
+          ]
+        }
+      ],
+      "idempotency_key": "95213d1b571903d53c41c3cb49b81c201341d534af36168bf995a8635ed9fc9a",
+      "operation_id": "op_merge_split_paragraph",
+      "operation_version": "1.0.0",
+      "payload": {
+        "block_ids": [
+          "blk_s2_notice_p1",
+          "blk_s2_notice_p2"
+        ],
+        "content_fingerprint_after": "a135154810fc2b7bec130efadeec5c637ba1eff2967a8b5466e1ff1653648ea5",
+        "content_fingerprint_before": "a135154810fc2b7bec130efadeec5c637ba1eff2967a8b5466e1ff1653648ea5",
+        "edit_type": "merge_blocks",
+        "new_markdown": "Invoices are deemed received on the Business Day they are delivered, and payment is due within thirty (30) calendar days of receipt, unless the invoice is disputed in good faith.",
+        "retained_block_id": "blk_s2_notice_p1",
+        "source_fragment_ids": [
+          "frag_s2_notice_p1",
+          "frag_s2_notice_p2"
+        ]
+      },
+      "preconditions": {
+        "expected_content_sha256": "c113631842f4476d1b8d1f72b986cf2a4424241edd52e9bd9d2790c8a993871e",
+        "required_block_ids": [
+          "blk_s2_notice_p1",
+          "blk_s2_notice_p2"
+        ],
+        "required_section_ids": [],
+        "required_source_fragment_ids": [
+          "frag_s2_notice_p1",
+          "frag_s2_notice_p2"
+        ]
+      },
+      "proposed_operation_id": null,
+      "result_revision_id": "rev_synthetic_corrected_v1",
+      "sequence": 4,
+      "status": "applied"
+    },
+    {
+      "audit": null,
+      "base_revision_id": "rev_synthetic_raw_v1",
+      "created_at": "2026-11-28T10:03:00Z",
+      "document_id": "doc_synthetic_msa_v1",
+      "edit_type": "update_image_reference",
+      "evidence": [
+        {
+          "block_ids": [
+            "blk_image"
+          ],
+          "evidence_id": "ev_repair_image_reference",
+          "excerpt": "![Annex A reference architecture](images/missing-annex-a.png)",
+          "rationale": "The fixture's embedded asset hash resolves the damaged extraction URI.",
+          "section_ids": [],
+          "source_fragment_ids": [
+            "frag_image"
+          ]
+        }
+      ],
+      "idempotency_key": "9b96957a1f868e1546934a10bfcb40931d44696941489a9bc026371301251c03",
+      "operation_id": "op_repair_image_reference",
+      "operation_version": "1.0.0",
+      "payload": {
+        "alt_text": "Annex A reference architecture",
+        "block_id": "blk_image",
+        "edit_type": "update_image_reference",
+        "new_asset_id": "asset_annex_a",
+        "new_uri": "assets/annex-a.png",
+        "old_uri": "images/missing-annex-a.png"
+      },
+      "preconditions": {
+        "expected_content_sha256": "c113631842f4476d1b8d1f72b986cf2a4424241edd52e9bd9d2790c8a993871e",
+        "required_block_ids": [
+          "blk_image"
+        ],
+        "required_section_ids": [],
+        "required_source_fragment_ids": [
+          "frag_image"
+        ]
+      },
+      "proposed_operation_id": null,
+      "result_revision_id": "rev_synthetic_corrected_v1",
+      "sequence": 5,
+      "status": "applied"
+    }
+  ],
+  "prompt_id": "correction.document",
+  "prompt_sha256": "cf82cd2f825a3ea159792463b8a0142152cb43303bc37042d20fc675e82d92f4",
+  "prompt_version": "1.0.0",
+  "proposal_id": "proposal_synthetic_v1",
+  "schema_version": "1.0.0",
+  "unresolved_issues": []
+}

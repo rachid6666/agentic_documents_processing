@@ -1,0 +1,82 @@
+{
+  "call_id": "call_example_correction",
+  "workflow_run_id": "run_example_v1",
+  "node_id": "correct_structure",
+  "document_id": "doc_example_contract",
+  "input_revision_id": "rev_example_extracted_v1",
+  "output_revision_id": "rev_example_corrected_v1",
+  "stage": "correction",
+  "provider": "mistral",
+  "model_id": "mistral-large-latest",
+  "model_profile_id": "mistral_eu",
+  "endpoint_label": "example-eu-endpoint",
+  "provider_request_id": "request-example-001",
+  "started_at": "2026-11-28T09:20:00Z",
+  "completed_at": "2026-11-28T09:20:02Z",
+  "latency_ms": 2000,
+  "retry_count": 0,
+  "status": "success",
+  "usage_basis": "actual",
+  "usage": {
+    "input_tokens": 1000,
+    "cached_input_tokens": 200,
+    "uncached_input_tokens": 800,
+    "output_tokens": 500,
+    "reasoning_tokens": 100,
+    "reasoning_accounting": "included_in_output",
+    "provider_raw_usage": {
+      "example": true
+    }
+  },
+  "pricing": {
+    "pricing_catalog_version": "1.0.0",
+    "provider": "mistral",
+    "model_id": "mistral-large-latest",
+    "status": "known",
+    "currency": "EUR",
+    "effective_date": "2026-11-01",
+    "source": "Example-only rate snapshot; not a provider quote.",
+    "input_per_million": "10.00",
+    "cached_input_per_million": "2.00",
+    "output_per_million": "20.00",
+    "reasoning_per_million": "0.00",
+    "hardware_cost_treatment": "not_applicable",
+    "unknown_reason": null
+  },
+  "cost": {
+    "known": true,
+    "basis": "actual",
+    "currency": "EUR",
+    "input_cost": "0.008",
+    "cached_input_cost": "0.0004",
+    "output_cost": "0.01",
+    "reasoning_cost": "0",
+    "total_cost": "0.0184",
+    "hardware_cost_treatment": "not_applicable",
+    "unknown_reason": null
+  },
+  "billing_status": "billed",
+  "cache": {
+    "status": "not_applicable",
+    "cache_key_sha256": null,
+    "source_call_id": null
+  },
+  "metadata": {
+    "example": true
+  },
+  "processing": {
+    "pipeline_version": "0.1.0-foundation",
+    "config_version": "example-2026-11-28",
+    "provider": "mistral",
+    "model_id": "mistral-large-latest",
+    "model_profile_id": "mistral_eu",
+    "data_classification": "public",
+    "data_residency": "eu",
+    "source_mapping_version": "1.0.0",
+    "parameters": {
+      "temperature": 0,
+      "example": true
+    },
+    "created_with": "example-payload"
+  }
+}

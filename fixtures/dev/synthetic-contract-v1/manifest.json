@@ -1,0 +1,55 @@
+{
+  "expectation_origin": "manually_specified_fixture_data",
+  "files": {
+    "README.md": {
+      "sha256": "867b3316b73f1fc890937f8e2008d43048c70e508200fc6ce13e57fafa063777",
+      "size": 1523
+    },
+    "assets/annex-a.png": {
+      "sha256": "950fdcfb2d67a40198396c88b3bdab8ba7ff29539a3bb081e3f26f6aabb3c39b",
+      "size": 518927
+    },
+    "expected.findings.json": {
+      "sha256": "a51f1539e2538509e23dd7fc339c3f728f2783f4d79b59ed775367177dd476ed",
+      "size": 3950
+    },
+    "expected.mapping.json": {
+      "sha256": "9107269ac161e98b8db4318cde0bb49ac57942ef818a47bb59d84e61f095f074",
+      "size": 34153
+    },
+    "expected.md": {
+      "sha256": "75947ca2d7819cb3d7c2a440ba106d4b18a1994b5ff44eac2be1e0b367e7d358",
+      "size": 952
+    },
+    "expected.operations.json": {
+      "sha256": "165025a79ed7f112a8925c961a8cee55465ed3eed416eada51d82d6a27dc2b8b",
+      "size": 10528
+    },
+    "raw.mapping.json": {
+      "sha256": "c0687cea9c54cf945ba488db5f66e3f52aed4563890389bf225c97f0675e59f0",
+      "size": 47179
+    },
+    "raw.md": {
+      "sha256": "c113631842f4476d1b8d1f72b986cf2a4424241edd52e9bd9d2790c8a993871e",
+      "size": 1148
+    },
+    "source.pdf": {
+      "sha256": "3eedd10474cbe787bcc259127b45a8a89b122705da3cb4b2dacccbc8ce9848cc",
+      "size": 15435
+    }
+  },
+  "fixture_id": "synthetic-contract-v1",
+  "generated_at": "2026-11-28T09:55:00Z",
+  "generator": "tools/generate_fixture.py",
+  "page_count": 2,
+  "page_frame": {
+    "height_pt": 792.0,
+    "origin": "top_left",
+    "unit": "pt",
+    "width_pt": 612.0
+  },
+  "schema_version": "1.0.0",
+  "source_spec": "tools/fixture_content.py",
+  "source_spec_sha256": "c3657f725aa536ea7b819b827ae05cc2e54a75ca82b841ae250728f91e41fa9b",
+  "synthetic": true
+}

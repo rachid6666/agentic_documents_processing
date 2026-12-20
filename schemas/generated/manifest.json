@@ -1,0 +1,31 @@
+{
+  "files": {
+    "correction-proposal.schema.json": "23c0b2a422a8d00bf5384dd3316c42089a74784fe6cea4eaeae54836ded07ac1",
+    "document-block.schema.json": "783240dd19645d299a0d2eb8c667027677d0f0d77ab241575f17de3fd52ab239",
+    "document-revision.schema.json": "35c6026ffaeee53edf4ca1b92a0dfdb9ca499884975aa21a0d4df66f03859fbe",
+    "document-snapshot.schema.json": "8302d863b329fc06ab9190c73e8ee4e6004e4489e28bea21cf66567a47255515",
+    "document.schema.json": "71f07af3b854029a71072643fee77f9fb47ae85efbb0257d6ac3536e6c74c33f",
+    "edit-operation.schema.json": "415756bef93a2a0ae2503770194743ce365a75396820d2e7c82f51b332c41e08",
+    "frontend-contracts.ts": "82e64546e625acaa5a1e3b6971383cbd3f76dc536a251a16607d01a4895ec061",
+    "model-call-record.schema.json": "e6ab4d67e24664edf0f3ec28d4ea50d6fac69ce7096507614db292e7e2298d44",
+    "pricing-catalog.schema.json": "45b191893c9653ab58247efc5b4e72b0f852cadbf80afa83372c4673910efd5f",
+    "section.schema.json": "164568d706a2e9fad6d74bc669192b5ccd3e6a9a1931c75609d22389b61a2067",
+    "source-fragment.schema.json": "a300bea236cef54c8aab0316c59a4e3b8bd56592bf0d66c2b911c41a6bd95d2a",
+    "validation-finding.schema.json": "7e7cf206923b8f7e0fb708f263efa9bdf27055ff73b82923be65611113addce4"
+  },
+  "generator": "tools/generate_contracts.py",
+  "schema_version": "1.0.0",
+  "source_models": [
+    "Document",
+    "DocumentRevision",
+    "DocumentBlock",
+    "SourceFragment",
+    "Section",
+    "EditOperation",
+    "ValidationFinding",
+    "ModelCallRecord",
+    "DocumentSnapshot",
+    "CorrectionProposal",
+    "PricingCatalog"
+  ]
+}

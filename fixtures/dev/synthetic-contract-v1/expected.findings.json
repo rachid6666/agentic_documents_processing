@@ -1,0 +1,122 @@
+[
+  {
+    "category": "structure",
+    "code": "HEADING_HIERARCHY_INVALID",
+    "created_at": "2026-11-28T10:00:00Z",
+    "document_id": "doc_synthetic_msa_v1",
+    "evidence": [
+      {
+        "block_ids": [
+          "blk_s2_heading",
+          "blk_s21_heading",
+          "blk_s22_heading"
+        ],
+        "evidence_id": "ev_heading_hierarchy",
+        "excerpt": "Heading levels 3 and 4 encode sections that should be levels 2 and 3.",
+        "rationale": "Numbered sections 2, 2.1, and 2.2 establish the expected hierarchy in the source page.",
+        "section_ids": [],
+        "source_fragment_ids": [
+          "frag_s2_heading",
+          "frag_s21_heading",
+          "frag_s22_heading"
+        ]
+      }
+    ],
+    "finding_id": "finding_heading_hierarchy",
+    "message": "Raw extraction uses heading levels that do not match the numbered section hierarchy.",
+    "resolution": null,
+    "revision_id": "rev_synthetic_raw_v1",
+    "severity": "warning",
+    "status": "open",
+    "validator_version": "fixture-validator-v1"
+  },
+  {
+    "category": "structure",
+    "code": "REPEATED_PAGE_FURNITURE",
+    "created_at": "2026-11-28T10:00:00Z",
+    "document_id": "doc_synthetic_msa_v1",
+    "evidence": [
+      {
+        "block_ids": [
+          "blk_page1_header",
+          "blk_page1_footer",
+          "blk_page2_header",
+          "blk_page2_footer"
+        ],
+        "evidence_id": "ev_page_furniture",
+        "excerpt": "The same header appears on both pages; page labels appear in repeated footer text.",
+        "rationale": "Each block is page furniture outside the contractual body.",
+        "section_ids": [],
+        "source_fragment_ids": [
+          "frag_page1_header",
+          "frag_page1_footer",
+          "frag_page2_header",
+          "frag_page2_footer"
+        ]
+      }
+    ],
+    "finding_id": "finding_page_furniture",
+    "message": "Repeated page headers and footers appear as ordinary content blocks.",
+    "resolution": null,
+    "revision_id": "rev_synthetic_raw_v1",
+    "severity": "warning",
+    "status": "open",
+    "validator_version": "fixture-validator-v1"
+  },
+  {
+    "category": "content",
+    "code": "PARAGRAPH_SPLIT_ACROSS_PAGES",
+    "created_at": "2026-11-28T10:00:00Z",
+    "document_id": "doc_synthetic_msa_v1",
+    "evidence": [
+      {
+        "block_ids": [
+          "blk_s2_notice_p1",
+          "blk_s2_notice_p2"
+        ],
+        "evidence_id": "ev_split_paragraph",
+        "excerpt": "... payment is due within | thirty (30) calendar days ...",
+        "rationale": "The sentence is incomplete before the page break and completes on the next page.",
+        "section_ids": [],
+        "source_fragment_ids": [
+          "frag_s2_notice_p1",
+          "frag_s2_notice_p2"
+        ]
+      }
+    ],
+    "finding_id": "finding_split_paragraph",
+    "message": "One payment paragraph is split at a page boundary into two raw blocks.",
+    "resolution": null,
+    "revision_id": "rev_synthetic_raw_v1",
+    "severity": "error",
+    "status": "open",
+    "validator_version": "fixture-validator-v1"
+  },
+  {
+    "category": "image",
+    "code": "IMAGE_REFERENCE_UNRESOLVED",
+    "created_at": "2026-11-28T10:00:00Z",
+    "document_id": "doc_synthetic_msa_v1",
+    "evidence": [
+      {
+        "block_ids": [
+          "blk_image"
+        ],
+        "evidence_id": "ev_image_reference",
+        "excerpt": "![Annex A reference architecture](images/missing-annex-a.png)",
+        "rationale": "The generated fixture embeds assets/annex-a.png at the mapped image position.",
+        "section_ids": [],
+        "source_fragment_ids": [
+          "frag_image"
+        ]
+      }
+    ],
+    "finding_id": "finding_image_reference",
+    "message": "The raw image reference points to a missing extraction asset.",
+    "resolution": null,
+    "revision_id": "rev_synthetic_raw_v1",
+    "severity": "error",
+    "status": "open",
+    "validator_version": "fixture-validator-v1"
+  }
+]

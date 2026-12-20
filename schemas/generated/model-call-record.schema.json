@@ -1,0 +1,892 @@
+{
+  "$defs": {
+    "ApplicationCacheInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "cache_key_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cache Key Sha256"
+        },
+        "source_call_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Call Id"
+        },
+        "status": {
+          "$ref": "#/$defs/CacheStatus",
+          "default": "not_applicable"
+        }
+      },
+      "title": "ApplicationCacheInfo",
+      "type": "object"
+    },
+    "BillingStatus": {
+      "enum": [
+        "billed",
+        "included",
+        "local_zero_api_spend",
+        "application_cache_reuse",
+        "unknown"
+      ],
+      "title": "BillingStatus",
+      "type": "string"
+    },
+    "CacheStatus": {
+      "enum": [
+        "not_applicable",
+        "miss",
+        "hit",
+        "unknown"
+      ],
+      "title": "CacheStatus",
+      "type": "string"
+    },
+    "CostBasis": {
+      "enum": [
+        "actual",
+        "estimated",
+        "unknown",
+        "local_zero_api_spend",
+        "application_cache_reuse"
+      ],
+      "title": "CostBasis",
+      "type": "string"
+    },
+    "CostBreakdown": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "$ref": "#/$defs/CostBasis"
+        },
+        "cached_input_cost": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cached Input Cost"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "hardware_cost_treatment": {
+          "$ref": "#/$defs/HardwareCostTreatment",
+          "default": "not_applicable"
+        },
+        "input_cost": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Cost"
+        },
+        "known": {
+          "title": "Known",
+          "type": "boolean"
+        },
+        "output_cost": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Cost"
+        },
+        "reasoning_cost": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoning Cost"
+        },
+        "total_cost": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Cost"
+        },
+        "unknown_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unknown Reason"
+        }
+      },
+      "required": [
+        "known",
+        "basis"
+      ],
+      "title": "CostBreakdown",
+      "type": "object"
+    },
+    "HardwareCostTreatment": {
+      "enum": [
+        "not_applicable",
+        "excluded"
+      ],
+      "title": "HardwareCostTreatment",
+      "type": "string"
+    },
+    "ModelCallStage": {
+      "enum": [
+        "extraction",
+        "correction",
+        "evaluation",
+        "graphify"
+      ],
+      "title": "ModelCallStage",
+      "type": "string"
+    },
+    "ModelCallStatus": {
+      "enum": [
+        "pending",
+        "success",
+        "failed",
+        "cancelled"
+      ],
+      "title": "ModelCallStatus",
+      "type": "string"
+    },
+    "ModelError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "retriable": {
+          "default": false,
+          "title": "Retriable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ModelError",
+      "type": "object"
+    },
+    "PricingSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "cached_input_per_million": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cached Input Per Million"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "effective_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Date"
+        },
+        "hardware_cost_treatment": {
+          "$ref": "#/$defs/HardwareCostTreatment",
+          "default": "not_applicable"
+        },
+        "input_per_million": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Per Million"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "output_per_million": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Per Million"
+        },
+        "per_page": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Per Page"
+        },
+        "pricing_catalog_version": {
+          "minLength": 1,
+          "title": "Pricing Catalog Version",
+          "type": "string"
+        },
+        "provider": {
+          "$ref": "#/$defs/ProviderName"
+        },
+        "reasoning_per_million": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoning Per Million"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "status": {
+          "$ref": "#/$defs/PricingStatus"
+        },
+        "unknown_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unknown Reason"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        },
+        "variant_id": {
+          "default": "standard",
+          "title": "Variant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pricing_catalog_version",
+        "provider",
+        "model_id",
+        "status"
+      ],
+      "title": "PricingSnapshot",
+      "type": "object"
+    },
+    "PricingStatus": {
+      "enum": [
+        "known",
+        "local_zero_api_spend",
+        "unknown"
+      ],
+      "title": "PricingStatus",
+      "type": "string"
+    },
+    "ProcessingSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "config_version": {
+          "minLength": 1,
+          "title": "Config Version",
+          "type": "string"
+        },
+        "created_with": {
+          "minLength": 1,
+          "title": "Created With",
+          "type": "string"
+        },
+        "data_classification": {
+          "enum": [
+            "public",
+            "internal",
+            "confidential"
+          ],
+          "title": "Data Classification",
+          "type": "string"
+        },
+        "data_residency": {
+          "enum": [
+            "local",
+            "eu",
+            "public_only",
+            "unspecified"
+          ],
+          "title": "Data Residency",
+          "type": "string"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "model_profile_id": {
+          "maxLength": 128,
+          "minLength": 3,
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+          "title": "Model Profile Id",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "pipeline_version": {
+          "minLength": 1,
+          "title": "Pipeline Version",
+          "type": "string"
+        },
+        "prompt_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Id"
+        },
+        "prompt_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Sha256"
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Version"
+        },
+        "provider": {
+          "$ref": "#/$defs/ProviderName"
+        },
+        "source_mapping_version": {
+          "minLength": 1,
+          "title": "Source Mapping Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pipeline_version",
+        "config_version",
+        "provider",
+        "model_id",
+        "model_profile_id",
+        "data_classification",
+        "data_residency",
+        "source_mapping_version",
+        "created_with"
+      ],
+      "title": "ProcessingSnapshot",
+      "type": "object"
+    },
+    "ProviderName": {
+      "enum": [
+        "openai",
+        "deepseek",
+        "ollama",
+        "mistral",
+        "other"
+      ],
+      "title": "ProviderName",
+      "type": "string"
+    },
+    "ReasoningTokenAccounting": {
+      "enum": [
+        "included_in_output",
+        "separate",
+        "not_reported"
+      ],
+      "title": "ReasoningTokenAccounting",
+      "type": "string"
+    },
+    "TokenUsage": {
+      "additionalProperties": false,
+      "properties": {
+        "cached_input_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cached Input Tokens"
+        },
+        "input_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Tokens"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Tokens"
+        },
+        "provider_raw_usage": {
+          "additionalProperties": true,
+          "title": "Provider Raw Usage",
+          "type": "object"
+        },
+        "reasoning_accounting": {
+          "$ref": "#/$defs/ReasoningTokenAccounting",
+          "default": "not_reported"
+        },
+        "reasoning_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoning Tokens"
+        },
+        "uncached_input_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncached Input Tokens"
+        }
+      },
+      "title": "TokenUsage",
+      "type": "object"
+    },
+    "UsageBasis": {
+      "enum": [
+        "actual",
+        "estimated",
+        "partial",
+        "unavailable",
+        "application_cache_reuse"
+      ],
+      "title": "UsageBasis",
+      "type": "string"
+    }
+  },
+  "$id": "https://example.invalid/agentic-doc-correction/model-call-record.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "billing_status": {
+      "$ref": "#/$defs/BillingStatus"
+    },
+    "cache": {
+      "$ref": "#/$defs/ApplicationCacheInfo"
+    },
+    "call_id": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+      "title": "Call Id",
+      "type": "string"
+    },
+    "completed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Completed At"
+    },
+    "cost": {
+      "$ref": "#/$defs/CostBreakdown"
+    },
+    "document_id": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "endpoint_label": {
+      "minLength": 1,
+      "title": "Endpoint Label",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelError"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "input_revision_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 3,
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Input Revision Id"
+    },
+    "latency_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latency Ms"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "model_id": {
+      "minLength": 1,
+      "title": "Model Id",
+      "type": "string"
+    },
+    "model_profile_id": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+      "title": "Model Profile Id",
+      "type": "string"
+    },
+    "node_id": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+      "title": "Node Id",
+      "type": "string"
+    },
+    "output_revision_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 3,
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Revision Id"
+    },
+    "pricing": {
+      "$ref": "#/$defs/PricingSnapshot"
+    },
+    "processing": {
+      "$ref": "#/$defs/ProcessingSnapshot"
+    },
+    "provider": {
+      "$ref": "#/$defs/ProviderName"
+    },
+    "provider_request_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provider Request Id"
+    },
+    "repair_attempt_index": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Repair Attempt Index",
+      "type": "integer"
+    },
+    "retry_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Retry Count",
+      "type": "integer"
+    },
+    "stage": {
+      "$ref": "#/$defs/ModelCallStage"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/ModelCallStatus"
+    },
+    "usage": {
+      "$ref": "#/$defs/TokenUsage"
+    },
+    "usage_basis": {
+      "$ref": "#/$defs/UsageBasis"
+    },
+    "workflow_run_id": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+      "title": "Workflow Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "call_id",
+    "workflow_run_id",
+    "node_id",
+    "document_id",
+    "stage",
+    "provider",
+    "model_id",
+    "model_profile_id",
+    "processing",
+    "endpoint_label",
+    "started_at",
+    "status",
+    "usage_basis",
+    "usage",
+    "pricing",
+    "cost",
+    "billing_status"
+  ],
+  "title": "ModelCallRecord",
+  "type": "object"
+}

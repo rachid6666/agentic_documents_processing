@@ -1,0 +1,3 @@
+interface:
+  display_name: "Preserve Source Mapping"
+  short_description: "Maintain stable, revisioned PDF source mappings through edits."

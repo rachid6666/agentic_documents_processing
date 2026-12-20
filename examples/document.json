@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "doc_example_contract",
+  "title": "Example Infrastructure Services Agreement",
+  "original_pdf_uri": "source.pdf",
+  "original_pdf_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "created_at": "2026-11-28T09:00:00Z",
+  "current_revision_id": "rev_example_extracted_v1",
+  "metadata": {
+    "data_classification": "public",
+    "example": true
+  }
+}

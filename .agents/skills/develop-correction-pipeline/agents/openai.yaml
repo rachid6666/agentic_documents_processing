@@ -1,0 +1,3 @@
+interface:
+  display_name: "Develop Correction Pipeline"
+  short_description: "Design bounded, evidence-backed LangGraph correction workflows."

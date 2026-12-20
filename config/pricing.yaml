@@ -1,0 +1,57 @@
+schema_version: "1.0.0"
+entries:
+  - provider: openai
+    model_id: gpt-5.4-mini
+    status: known
+    currency: USD
+    effective_date: "2026-12-20"
+    source: https://developers.openai.com/api/docs/models/gpt-5.4-mini
+    rates:
+      input_per_million: "0.75"
+      cached_input_per_million: "0.075"
+      output_per_million: "4.50"
+    hardware_cost_treatment: not_applicable
+    unknown_reason: null
+
+  - provider: deepseek
+    model_id: deepseek-flash
+    status: unknown
+    currency: null
+    effective_date: null
+    source: null
+    rates: null
+    hardware_cost_treatment: not_applicable
+    unknown_reason: No approved DeepSeek rate snapshot has been supplied; do not estimate a price.
+
+  - provider: ollama
+    model_id: qwen3:4b
+    status: local_zero_api_spend
+    currency: EUR
+    effective_date: "2026-11-28"
+    source: Project policy for this repository; local inference has zero API spend.
+    rates:
+      input_per_million: "0"
+      cached_input_per_million: "0"
+      output_per_million: "0"
+      reasoning_per_million: "0"
+    hardware_cost_treatment: excluded
+    unknown_reason: null
+
+  - provider: mistral
+    model_id: mistral-large-latest
+    status: unknown
+    currency: null
+    effective_date: null
+    source: null
+    rates: null
+    hardware_cost_treatment: not_applicable
+    unknown_reason: No approved EU-deployment rate snapshot has been supplied; model ID and rates remain provisional.
+
+  - provider: mistral
+    model_id: mistral-ocr-latest
+    status: unknown
+    unknown_reason: Supply the approved OCR deployment price, currency, source and effective date. Known OCR rates use rates.per_page with zero token rates.
+
+metadata:
+  note: Update entries only from an authoritative provider or client-approved source.
+  model_id_status: provisional

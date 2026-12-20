@@ -1,0 +1,1004 @@
+{
+  "document": {
+    "created_at": "2026-11-28T09:55:00Z",
+    "current_revision_id": "rev_synthetic_corrected_v1",
+    "document_id": "doc_synthetic_msa_v1",
+    "metadata": {
+      "expectation_origin": "manually_specified_fixture_data",
+      "fixture_id": "synthetic-contract-v1",
+      "synthetic": true
+    },
+    "original_pdf_sha256": "3eedd10474cbe787bcc259127b45a8a89b122705da3cb4b2dacccbc8ce9848cc",
+    "original_pdf_uri": "source.pdf",
+    "schema_version": "1.0.0",
+    "title": "Synthetic Infrastructure Services Agreement"
+  },
+  "revision": {
+    "applied_operation_ids": [
+      "op_remove_page_furniture",
+      "op_fix_section_2_heading",
+      "op_fix_section_2_1_heading",
+      "op_fix_section_2_2_heading",
+      "op_merge_split_paragraph",
+      "op_repair_image_reference"
+    ],
+    "artifact_uri": "expected.md",
+    "assets": [
+      {
+        "alt_text": "Annex A reference architecture",
+        "asset_id": "asset_annex_a",
+        "height_px": 300,
+        "media_type": "image/png",
+        "resolved": true,
+        "sha256": "950fdcfb2d67a40198396c88b3bdab8ba7ff29539a3bb081e3f26f6aabb3c39b",
+        "uri": "assets/annex-a.png",
+        "width_px": 576
+      }
+    ],
+    "blocks": [
+      {
+        "block_id": "blk_title",
+        "block_type": "heading",
+        "content_sha256": "99d673f5742283a05c91b80e3944364afd657320f3b2032105793117e0d5f1eb",
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_level": 1,
+        "image": null,
+        "mapping_precision": "exact",
+        "markdown": "# MASTER SERVICES AGREEMENT",
+        "metadata": {},
+        "order_index": 0,
+        "original_markdown": null,
+        "raw_line_end": null,
+        "raw_line_start": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "source_fragments": [
+          {
+            "alignment_method": null,
+            "bbox": {
+              "x0": 54.0,
+              "x1": 558.0,
+              "y0": 66.0,
+              "y1": 96.0
+            },
+            "document_id": "doc_synthetic_msa_v1",
+            "fragment_id": "frag_title",
+            "line_end": null,
+            "line_start": null,
+            "mapping_precision": "exact",
+            "metadata": {},
+            "original_coordinates": {
+              "coordinate_system": "pdf_bottom_left",
+              "provider": "synthetic-fixture",
+              "raw_bbox": [
+                54.0,
+                696.0,
+                558.0,
+                726.0
+              ],
+              "raw_payload": {
+                "note": "Actual drawing rectangle in the generated PDF user space."
+              },
+              "unit": "pt"
+            },
+            "original_text_end": null,
+            "original_text_start": null,
+            "page_frame": {
+              "crop_origin_x_pt": 0.0,
+              "crop_origin_y_pt": 0.0,
+              "height_pt": 792.0,
+              "origin": "top_left",
+              "pdf_user_unit": 1.0,
+              "rotation_degrees": 0,
+              "unit": "pt",
+              "width_pt": 612.0
+            },
+            "page_index": 0,
+            "printed_page_label": "1",
+            "source_block_id": "blk_title",
+            "text_excerpt": "MASTER SERVICES AGREEMENT",
+            "unresolved_reason": null
+          }
+        ],
+        "unresolved_reason": null
+      },
+      {
+        "block_id": "blk_s1_heading",
+        "block_type": "heading",
+        "content_sha256": "87461f95a9f40cfb6aaa0b87fb259f7d5236d2ee9b1c972eaa670c66264431a4",
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_level": 2,
+        "image": null,
+        "mapping_precision": "exact",
+        "markdown": "## 1. Definitions",
+        "metadata": {},
+        "order_index": 1,
+        "original_markdown": null,
+        "raw_line_end": null,
+        "raw_line_start": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "source_fragments": [
+          {
+            "alignment_method": null,
+            "bbox": {
+              "x0": 54.0,
+              "x1": 320.0,
+              "y0": 114.0,
+              "y1": 142.0
+            },
+            "document_id": "doc_synthetic_msa_v1",
+            "fragment_id": "frag_s1_heading",
+            "line_end": null,
+            "line_start": null,
+            "mapping_precision": "exact",
+            "metadata": {},
+            "original_coordinates": {
+              "coordinate_system": "pdf_bottom_left",
+              "provider": "synthetic-fixture",
+              "raw_bbox": [
+                54.0,
+                650.0,
+                320.0,
+                678.0
+              ],
+              "raw_payload": {
+                "note": "Actual drawing rectangle in the generated PDF user space."
+              },
+              "unit": "pt"
+            },
+            "original_text_end": null,
+            "original_text_start": null,
+            "page_frame": {
+              "crop_origin_x_pt": 0.0,
+              "crop_origin_y_pt": 0.0,
+              "height_pt": 792.0,
+              "origin": "top_left",
+              "pdf_user_unit": 1.0,
+              "rotation_degrees": 0,
+              "unit": "pt",
+              "width_pt": 612.0
+            },
+            "page_index": 0,
+            "printed_page_label": "1",
+            "source_block_id": "blk_s1_heading",
+            "text_excerpt": "1. Definitions",
+            "unresolved_reason": null
+          }
+        ],
+        "unresolved_reason": null
+      },
+      {
+        "block_id": "blk_s1_para",
+        "block_type": "paragraph",
+        "content_sha256": "7d73d9b51a0beeb1671fac5e075f82bf46cbb63df0c16fb82373dc7946f40c5e",
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_level": null,
+        "image": null,
+        "mapping_precision": "exact",
+        "markdown": "“Confidential Information” means non-public information disclosed by either party under this Agreement.",
+        "metadata": {},
+        "order_index": 2,
+        "original_markdown": null,
+        "raw_line_end": null,
+        "raw_line_start": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "source_fragments": [
+          {
+            "alignment_method": null,
+            "bbox": {
+              "x0": 54.0,
+              "x1": 558.0,
+              "y0": 146.0,
+              "y1": 190.0
+            },
+            "document_id": "doc_synthetic_msa_v1",
+            "fragment_id": "frag_s1_para",
+            "line_end": null,
+            "line_start": null,
+            "mapping_precision": "exact",
+            "metadata": {},
+            "original_coordinates": {
+              "coordinate_system": "pdf_bottom_left",
+              "provider": "synthetic-fixture",
+              "raw_bbox": [
+                54.0,
+                602.0,
+                558.0,
+                646.0
+              ],
+              "raw_payload": {
+                "note": "Actual drawing rectangle in the generated PDF user space."
+              },
+              "unit": "pt"
+            },
+            "original_text_end": null,
+            "original_text_start": null,
+            "page_frame": {
+              "crop_origin_x_pt": 0.0,
+              "crop_origin_y_pt": 0.0,
+              "height_pt": 792.0,
+              "origin": "top_left",
+              "pdf_user_unit": 1.0,
+              "rotation_degrees": 0,
+              "unit": "pt",
+              "width_pt": 612.0
+            },
+            "page_index": 0,
+            "printed_page_label": "1",
+            "source_block_id": "blk_s1_para",
+            "text_excerpt": "“Confidential Information” means non-public information disclosed by either party under this Agreement.",
+            "unresolved_reason": null
+          }
+        ],
+        "unresolved_reason": null
+      },
+      {
+        "block_id": "blk_s2_heading",
+        "block_type": "heading",
+        "content_sha256": "e1910545286ec36626e03ee4ed4c88d14209856272999ea3b54163c1202763c2",
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_level": 2,
+        "image": null,
+        "mapping_precision": "exact",
+        "markdown": "## 2. Fees and Payment",
+        "metadata": {},
+        "order_index": 3,
+        "original_markdown": null,
+        "raw_line_end": null,
+        "raw_line_start": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "source_fragments": [
+          {
+            "alignment_method": null,
+            "bbox": {
+              "x0": 54.0,
+              "x1": 360.0,
+              "y0": 212.0,
+              "y1": 242.0
+            },
+            "document_id": "doc_synthetic_msa_v1",
+            "fragment_id": "frag_s2_heading",
+            "line_end": null,
+            "line_start": null,
+            "mapping_precision": "exact",
+            "metadata": {},
+            "original_coordinates": {
+              "coordinate_system": "pdf_bottom_left",
+              "provider": "synthetic-fixture",
+              "raw_bbox": [
+                54.0,
+                550.0,
+                360.0,
+                580.0
+              ],
+              "raw_payload": {
+                "note": "Actual drawing rectangle in the generated PDF user space."
+              },
+              "unit": "pt"
+            },
+            "original_text_end": null,
+            "original_text_start": null,
+            "page_frame": {
+              "crop_origin_x_pt": 0.0,
+              "crop_origin_y_pt": 0.0,
+              "height_pt": 792.0,
+              "origin": "top_left",
+              "pdf_user_unit": 1.0,
+              "rotation_degrees": 0,
+              "unit": "pt",
+              "width_pt": 612.0
+            },
+            "page_index": 0,
+            "printed_page_label": "1",
+            "source_block_id": "blk_s2_heading",
+            "text_excerpt": "2. Fees and Payment",
+            "unresolved_reason": null
+          }
+        ],
+        "unresolved_reason": null
+      },
+      {
+        "block_id": "blk_s2_para",
+        "block_type": "paragraph",
+        "content_sha256": "77e6b7ce5298787b8e5d350813a061d42f0482695eb19feb224070f53138ce53",
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_level": null,
+        "image": null,
+        "mapping_precision": "exact",
+        "markdown": "The Customer shall pay each undisputed invoice in accordance with the payment terms in this section.",
+        "metadata": {},
+        "order_index": 4,
+        "original_markdown": null,
+        "raw_line_end": null,
+        "raw_line_start": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "source_fragments": [
+          {
+            "alignment_method": null,
+            "bbox": {
+              "x0": 54.0,
+              "x1": 558.0,
+              "y0": 246.0,
+              "y1": 292.0
+            },
+            "document_id": "doc_synthetic_msa_v1",
+            "fragment_id": "frag_s2_para",
+            "line_end": null,
+            "line_start": null,
+            "mapping_precision": "exact",
+            "metadata": {},
+            "original_coordinates": {
+              "coordinate_system": "pdf_bottom_left",
+              "provider": "synthetic-fixture",
+              "raw_bbox": [
+                54.0,
+                500.0,
+                558.0,
+                546.0
+              ],
+              "raw_payload": {
+                "note": "Actual drawing rectangle in the generated PDF user space."
+              },
+              "unit": "pt"
+            },
+            "original_text_end": null,
+            "original_text_start": null,
+            "page_frame": {
+              "crop_origin_x_pt": 0.0,
+              "crop_origin_y_pt": 0.0,
+              "height_pt": 792.0,
+              "origin": "top_left",
+              "pdf_user_unit": 1.0,
+              "rotation_degrees": 0,
+              "unit": "pt",
+              "width_pt": 612.0
+            },
+            "page_index": 0,
+            "printed_page_label": "1",
+            "source_block_id": "blk_s2_para",
+            "text_excerpt": "The Customer shall pay each undisputed invoice in accordance with the payment terms in this section.",
+            "unresolved_reason": null
+          }
+        ],
+        "unresolved_reason": null
+      },
+      {
+        "block_id": "blk_s2_notice_p1",
+        "block_type": "paragraph",
+        "content_sha256": "a135154810fc2b7bec130efadeec5c637ba1eff2967a8b5466e1ff1653648ea5",
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_level": null,
+        "image": null,
+        "mapping_precision": "exact",
+        "markdown": "Invoices are deemed received on the Business Day they are delivered, and payment is due within thirty (30) calendar days of receipt, unless the invoice is disputed in good faith.",
+        "metadata": {},
+        "order_index": 5,
+        "original_markdown": null,
+        "raw_line_end": null,
+        "raw_line_start": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "source_fragments": [
+          {
+            "alignment_method": null,
+            "bbox": {
+              "x0": 54.0,
+              "x1": 558.0,
+              "y0": 698.0,
+              "y1": 742.0
+            },
+            "document_id": "doc_synthetic_msa_v1",
+            "fragment_id": "frag_s2_notice_p1",
+            "line_end": null,
+            "line_start": null,
+            "mapping_precision": "exact",
+            "metadata": {},
+            "original_coordinates": {
+              "coordinate_system": "pdf_bottom_left",
+              "provider": "synthetic-fixture",
+              "raw_bbox": [
+                54.0,
+                50.0,
+                558.0,
+                94.0
+              ],
+              "raw_payload": {
+                "note": "Actual drawing rectangle in the generated PDF user space."
+              },
+              "unit": "pt"
+            },
+            "original_text_end": null,
+            "original_text_start": null,
+            "page_frame": {
+              "crop_origin_x_pt": 0.0,
+              "crop_origin_y_pt": 0.0,
+              "height_pt": 792.0,
+              "origin": "top_left",
+              "pdf_user_unit": 1.0,
+              "rotation_degrees": 0,
+              "unit": "pt",
+              "width_pt": 612.0
+            },
+            "page_index": 0,
+            "printed_page_label": "1",
+            "source_block_id": "blk_s2_notice_p1",
+            "text_excerpt": "Invoices are deemed received on the Business Day they are delivered, and payment is due within",
+            "unresolved_reason": null
+          },
+          {
+            "alignment_method": null,
+            "bbox": {
+              "x0": 54.0,
+              "x1": 558.0,
+              "y0": 58.0,
+              "y1": 102.0
+            },
+            "document_id": "doc_synthetic_msa_v1",
+            "fragment_id": "frag_s2_notice_p2",
+            "line_end": null,
+            "line_start": null,
+            "mapping_precision": "exact",
+            "metadata": {},
+            "original_coordinates": {
+              "coordinate_system": "pdf_bottom_left",
+              "provider": "synthetic-fixture",
+              "raw_bbox": [
+                54.0,
+                690.0,
+                558.0,
+                734.0
+              ],
+              "raw_payload": {
+                "note": "Actual drawing rectangle in the generated PDF user space."
+              },
+              "unit": "pt"
+            },
+            "original_text_end": null,
+            "original_text_start": null,
+            "page_frame": {
+              "crop_origin_x_pt": 0.0,
+              "crop_origin_y_pt": 0.0,
+              "height_pt": 792.0,
+              "origin": "top_left",
+              "pdf_user_unit": 1.0,
+              "rotation_degrees": 0,
+              "unit": "pt",
+              "width_pt": 612.0
+            },
+            "page_index": 1,
+            "printed_page_label": "2",
+            "source_block_id": "blk_s2_notice_p2",
+            "text_excerpt": "thirty (30) calendar days of receipt, unless the invoice is disputed in good faith.",
+            "unresolved_reason": null
+          }
+        ],
+        "unresolved_reason": null
+      },
+      {
+        "block_id": "blk_s21_heading",
+        "block_type": "heading",
+        "content_sha256": "eb10d7a723012acee1ff6f2ffabd09db1220c2091b0343cf30e7f6bf6b6224cc",
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_level": 3,
+        "image": null,
+        "mapping_precision": "exact",
+        "markdown": "### 2.1 Payment Timing",
+        "metadata": {},
+        "order_index": 6,
+        "original_markdown": null,
+        "raw_line_end": null,
+        "raw_line_start": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "source_fragments": [
+          {
+            "alignment_method": null,
+            "bbox": {
+              "x0": 54.0,
+              "x1": 320.0,
+              "y0": 112.0,
+              "y1": 140.0
+            },
+            "document_id": "doc_synthetic_msa_v1",
+            "fragment_id": "frag_s21_heading",
+            "line_end": null,
+            "line_start": null,
+            "mapping_precision": "exact",
+            "metadata": {},
+            "original_coordinates": {
+              "coordinate_system": "pdf_bottom_left",
+              "provider": "synthetic-fixture",
+              "raw_bbox": [
+                54.0,
+                652.0,
+                320.0,
+                680.0
+              ],
+              "raw_payload": {
+                "note": "Actual drawing rectangle in the generated PDF user space."
+              },
+              "unit": "pt"
+            },
+            "original_text_end": null,
+            "original_text_start": null,
+            "page_frame": {
+              "crop_origin_x_pt": 0.0,
+              "crop_origin_y_pt": 0.0,
+              "height_pt": 792.0,
+              "origin": "top_left",
+              "pdf_user_unit": 1.0,
+              "rotation_degrees": 0,
+              "unit": "pt",
+              "width_pt": 612.0
+            },
+            "page_index": 1,
+            "printed_page_label": "2",
+            "source_block_id": "blk_s21_heading",
+            "text_excerpt": "2.1 Payment Timing",
+            "unresolved_reason": null
+          }
+        ],
+        "unresolved_reason": null
+      },
+      {
+        "block_id": "blk_s21_para",
+        "block_type": "paragraph",
+        "content_sha256": "5607c853d6a2e999f0eb0cf66f9b2ff6694eac0c0311c25d31646c3c45c2005e",
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_level": null,
+        "image": null,
+        "mapping_precision": "exact",
+        "markdown": "A disputed invoice must identify the disputed amount and the contractual basis for the dispute. Undisputed amounts remain payable when due.",
+        "metadata": {},
+        "order_index": 7,
+        "original_markdown": null,
+        "raw_line_end": null,
+        "raw_line_start": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "source_fragments": [
+          {
+            "alignment_method": null,
+            "bbox": {
+              "x0": 54.0,
+              "x1": 558.0,
+              "y0": 144.0,
+              "y1": 200.0
+            },
+            "document_id": "doc_synthetic_msa_v1",
+            "fragment_id": "frag_s21_para",
+            "line_end": null,
+            "line_start": null,
+            "mapping_precision": "exact",
+            "metadata": {},
+            "original_coordinates": {
+              "coordinate_system": "pdf_bottom_left",
+              "provider": "synthetic-fixture",
+              "raw_bbox": [
+                54.0,
+                592.0,
+                558.0,
+                648.0
+              ],
+              "raw_payload": {
+                "note": "Actual drawing rectangle in the generated PDF user space."
+              },
+              "unit": "pt"
+            },
+            "original_text_end": null,
+            "original_text_start": null,
+            "page_frame": {
+              "crop_origin_x_pt": 0.0,
+              "crop_origin_y_pt": 0.0,
+              "height_pt": 792.0,
+              "origin": "top_left",
+              "pdf_user_unit": 1.0,
+              "rotation_degrees": 0,
+              "unit": "pt",
+              "width_pt": 612.0
+            },
+            "page_index": 1,
+            "printed_page_label": "2",
+            "source_block_id": "blk_s21_para",
+            "text_excerpt": "A disputed invoice must identify the disputed amount and the contractual basis for the dispute. Undisputed amounts remain payable when due.",
+            "unresolved_reason": null
+          }
+        ],
+        "unresolved_reason": null
+      },
+      {
+        "block_id": "blk_service_table",
+        "block_type": "table",
+        "content_sha256": "47fc4d4a668eaf7a298573f879b501b7335d2297246fe7f3d851f67a922434b6",
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_level": null,
+        "image": null,
+        "mapping_precision": "exact",
+        "markdown": "| Service level | Monthly availability |\n| --- | --- |\n| Core API | 99.90% |\n| Support portal | 99.50% |",
+        "metadata": {},
+        "order_index": 8,
+        "original_markdown": null,
+        "raw_line_end": null,
+        "raw_line_start": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "source_fragments": [
+          {
+            "alignment_method": null,
+            "bbox": {
+              "x0": 54.0,
+              "x1": 558.0,
+              "y0": 214.0,
+              "y1": 310.0
+            },
+            "document_id": "doc_synthetic_msa_v1",
+            "fragment_id": "frag_service_table",
+            "line_end": null,
+            "line_start": null,
+            "mapping_precision": "exact",
+            "metadata": {},
+            "original_coordinates": {
+              "coordinate_system": "pdf_bottom_left",
+              "provider": "synthetic-fixture",
+              "raw_bbox": [
+                54.0,
+                482.0,
+                558.0,
+                578.0
+              ],
+              "raw_payload": {
+                "note": "Actual drawing rectangle in the generated PDF user space."
+              },
+              "unit": "pt"
+            },
+            "original_text_end": null,
+            "original_text_start": null,
+            "page_frame": {
+              "crop_origin_x_pt": 0.0,
+              "crop_origin_y_pt": 0.0,
+              "height_pt": 792.0,
+              "origin": "top_left",
+              "pdf_user_unit": 1.0,
+              "rotation_degrees": 0,
+              "unit": "pt",
+              "width_pt": 612.0
+            },
+            "page_index": 1,
+            "printed_page_label": "2",
+            "source_block_id": "blk_service_table",
+            "text_excerpt": "| Service level | Monthly availability | | --- | --- | | Core API | 99.90% | | Support portal | 99.50% |",
+            "unresolved_reason": null
+          }
+        ],
+        "unresolved_reason": null
+      },
+      {
+        "block_id": "blk_s22_heading",
+        "block_type": "heading",
+        "content_sha256": "c33a509922267013e941c8287b2af9e67737cbff35b374148d8d025e7d064bc7",
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_level": 3,
+        "image": null,
+        "mapping_precision": "exact",
+        "markdown": "### 2.2 Service Credits",
+        "metadata": {},
+        "order_index": 9,
+        "original_markdown": null,
+        "raw_line_end": null,
+        "raw_line_start": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "source_fragments": [
+          {
+            "alignment_method": null,
+            "bbox": {
+              "x0": 54.0,
+              "x1": 360.0,
+              "y0": 330.0,
+              "y1": 358.0
+            },
+            "document_id": "doc_synthetic_msa_v1",
+            "fragment_id": "frag_s22_heading",
+            "line_end": null,
+            "line_start": null,
+            "mapping_precision": "exact",
+            "metadata": {},
+            "original_coordinates": {
+              "coordinate_system": "pdf_bottom_left",
+              "provider": "synthetic-fixture",
+              "raw_bbox": [
+                54.0,
+                434.0,
+                360.0,
+                462.0
+              ],
+              "raw_payload": {
+                "note": "Actual drawing rectangle in the generated PDF user space."
+              },
+              "unit": "pt"
+            },
+            "original_text_end": null,
+            "original_text_start": null,
+            "page_frame": {
+              "crop_origin_x_pt": 0.0,
+              "crop_origin_y_pt": 0.0,
+              "height_pt": 792.0,
+              "origin": "top_left",
+              "pdf_user_unit": 1.0,
+              "rotation_degrees": 0,
+              "unit": "pt",
+              "width_pt": 612.0
+            },
+            "page_index": 1,
+            "printed_page_label": "2",
+            "source_block_id": "blk_s22_heading",
+            "text_excerpt": "2.2 Service Credits",
+            "unresolved_reason": null
+          }
+        ],
+        "unresolved_reason": null
+      },
+      {
+        "block_id": "blk_s22_para",
+        "block_type": "paragraph",
+        "content_sha256": "045e834a57633d3a54f552fbcdceb3bfcef5043b07b3892c8b25e1c42a7a5637",
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_level": null,
+        "image": null,
+        "mapping_precision": "exact",
+        "markdown": "If monthly availability falls below the committed service level, the Customer is entitled to the applicable service credit in Schedule 1.",
+        "metadata": {},
+        "order_index": 10,
+        "original_markdown": null,
+        "raw_line_end": null,
+        "raw_line_start": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "source_fragments": [
+          {
+            "alignment_method": null,
+            "bbox": {
+              "x0": 54.0,
+              "x1": 558.0,
+              "y0": 362.0,
+              "y1": 408.0
+            },
+            "document_id": "doc_synthetic_msa_v1",
+            "fragment_id": "frag_s22_para",
+            "line_end": null,
+            "line_start": null,
+            "mapping_precision": "exact",
+            "metadata": {},
+            "original_coordinates": {
+              "coordinate_system": "pdf_bottom_left",
+              "provider": "synthetic-fixture",
+              "raw_bbox": [
+                54.0,
+                384.0,
+                558.0,
+                430.0
+              ],
+              "raw_payload": {
+                "note": "Actual drawing rectangle in the generated PDF user space."
+              },
+              "unit": "pt"
+            },
+            "original_text_end": null,
+            "original_text_start": null,
+            "page_frame": {
+              "crop_origin_x_pt": 0.0,
+              "crop_origin_y_pt": 0.0,
+              "height_pt": 792.0,
+              "origin": "top_left",
+              "pdf_user_unit": 1.0,
+              "rotation_degrees": 0,
+              "unit": "pt",
+              "width_pt": 612.0
+            },
+            "page_index": 1,
+            "printed_page_label": "2",
+            "source_block_id": "blk_s22_para",
+            "text_excerpt": "If monthly availability falls below the committed service level, the Customer is entitled to the applicable service credit in Schedule 1.",
+            "unresolved_reason": null
+          }
+        ],
+        "unresolved_reason": null
+      },
+      {
+        "block_id": "blk_image",
+        "block_type": "image",
+        "content_sha256": "540b5886202387e135b6ef6a946432cc031c2f67c55d75c7e60f5714c0c26368",
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_level": null,
+        "image": {
+          "alt_text": "Annex A reference architecture",
+          "asset_id": "asset_annex_a",
+          "height_px": 300,
+          "media_type": "image/png",
+          "resolved": true,
+          "sha256": "950fdcfb2d67a40198396c88b3bdab8ba7ff29539a3bb081e3f26f6aabb3c39b",
+          "uri": "assets/annex-a.png",
+          "width_px": 576
+        },
+        "mapping_precision": "exact",
+        "markdown": "![Annex A reference architecture](assets/annex-a.png)",
+        "metadata": {},
+        "order_index": 11,
+        "original_markdown": null,
+        "raw_line_end": null,
+        "raw_line_start": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "source_fragments": [
+          {
+            "alignment_method": null,
+            "bbox": {
+              "x0": 162.0,
+              "x1": 450.0,
+              "y0": 438.0,
+              "y1": 588.0
+            },
+            "document_id": "doc_synthetic_msa_v1",
+            "fragment_id": "frag_image",
+            "line_end": null,
+            "line_start": null,
+            "mapping_precision": "exact",
+            "metadata": {},
+            "original_coordinates": {
+              "coordinate_system": "pdf_bottom_left",
+              "provider": "synthetic-fixture",
+              "raw_bbox": [
+                162.0,
+                204.0,
+                450.0,
+                354.0
+              ],
+              "raw_payload": {
+                "note": "Actual drawing rectangle in the generated PDF user space."
+              },
+              "unit": "pt"
+            },
+            "original_text_end": null,
+            "original_text_start": null,
+            "page_frame": {
+              "crop_origin_x_pt": 0.0,
+              "crop_origin_y_pt": 0.0,
+              "height_pt": 792.0,
+              "origin": "top_left",
+              "pdf_user_unit": 1.0,
+              "rotation_degrees": 0,
+              "unit": "pt",
+              "width_pt": 612.0
+            },
+            "page_index": 1,
+            "printed_page_label": "2",
+            "source_block_id": "blk_image",
+            "text_excerpt": "![Annex A reference architecture](assets/annex-a.png)",
+            "unresolved_reason": null
+          }
+        ],
+        "unresolved_reason": null
+      }
+    ],
+    "content_sha256": "75947ca2d7819cb3d7c2a440ba106d4b18a1994b5ff44eac2be1e0b367e7d358",
+    "coordinate_convention": "pdf_top_left_v1",
+    "created_at": "2026-11-28T10:05:00Z",
+    "document_id": "doc_synthetic_msa_v1",
+    "metadata": {
+      "expectation_origin": "manually_specified_fixture_data",
+      "fixture_id": "synthetic-contract-v1"
+    },
+    "model_call_ids": [],
+    "parent_revision_id": "rev_synthetic_raw_v1",
+    "processing": {
+      "config_version": "foundation-2026-11-28",
+      "created_with": "synthetic-fixture-generator",
+      "data_classification": "public",
+      "data_residency": "local",
+      "model_id": "qwen3:4b",
+      "model_profile_id": "qwen_local",
+      "parameters": {
+        "execution_kind": "manual_fixture",
+        "fixture": true,
+        "model_called": false
+      },
+      "pipeline_version": "0.1.0-foundation",
+      "prompt_id": "correction.document",
+      "prompt_sha256": "cf82cd2f825a3ea159792463b8a0142152cb43303bc37042d20fc675e82d92f4",
+      "prompt_version": "1.0.0",
+      "provider": "ollama",
+      "source_mapping_version": "1.0.0"
+    },
+    "revision_id": "rev_synthetic_corrected_v1",
+    "revision_number": 2,
+    "schema_version": "1.0.0",
+    "sections": [
+      {
+        "block_ids": [
+          "blk_s1_heading",
+          "blk_s1_para"
+        ],
+        "child_section_ids": [],
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_block_id": "blk_s1_heading",
+        "level": 2,
+        "mapping_precision": "exact",
+        "numbering_basis": "source",
+        "numbering_label": "1",
+        "order_index": 0,
+        "original_number": null,
+        "parent_section_id": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "section_id": "sec_definitions",
+        "source_page_end": null,
+        "source_page_start": null,
+        "title": "1. Definitions",
+        "unresolved_reason": null
+      },
+      {
+        "block_ids": [
+          "blk_s2_heading",
+          "blk_s2_para",
+          "blk_s2_notice_p1"
+        ],
+        "child_section_ids": [],
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_block_id": "blk_s2_heading",
+        "level": 2,
+        "mapping_precision": "exact",
+        "numbering_basis": "source",
+        "numbering_label": "2",
+        "order_index": 1,
+        "original_number": null,
+        "parent_section_id": null,
+        "revision_id": "rev_synthetic_corrected_v1",
+        "section_id": "sec_fees",
+        "source_page_end": null,
+        "source_page_start": null,
+        "title": "2. Fees and Payment",
+        "unresolved_reason": null
+      },
+      {
+        "block_ids": [
+          "blk_s21_heading",
+          "blk_s21_para",
+          "blk_service_table"
+        ],
+        "child_section_ids": [],
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_block_id": "blk_s21_heading",
+        "level": 3,
+        "mapping_precision": "exact",
+        "numbering_basis": "source",
+        "numbering_label": "2.1",
+        "order_index": 0,
+        "original_number": null,
+        "parent_section_id": "sec_fees",
+        "revision_id": "rev_synthetic_corrected_v1",
+        "section_id": "sec_payment_timing",
+        "source_page_end": null,
+        "source_page_start": null,
+        "title": "2.1 Payment Timing",
+        "unresolved_reason": null
+      },
+      {
+        "block_ids": [
+          "blk_s22_heading",
+          "blk_s22_para",
+          "blk_image"
+        ],
+        "child_section_ids": [],
+        "document_id": "doc_synthetic_msa_v1",
+        "heading_block_id": "blk_s22_heading",
+        "level": 3,
+        "mapping_precision": "exact",
+        "numbering_basis": "source",
+        "numbering_label": "2.2",
+        "order_index": 1,
+        "original_number": null,
+        "parent_section_id": "sec_fees",
+        "revision_id": "rev_synthetic_corrected_v1",
+        "section_id": "sec_service_credits",
+        "source_page_end": null,
+        "source_page_start": null,
+        "title": "2.2 Service Credits",
+        "unresolved_reason": null
+      }
+    ],
+    "source_mapping_version": "1.0.0",
+    "status": "corrected",
+    "validation_findings": []
+  }
+}

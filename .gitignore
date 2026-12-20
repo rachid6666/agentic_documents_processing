@@ -1,0 +1,45 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+config/*.local.yaml
+config/*.local.yml
+secrets/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+node_modules/
+apps/review/dist/
+test-results/
+playwright-report/
+*.egg-info/
+
+# Runtime state
+artifacts/
+var/
+*.sqlite
+*.sqlite3
+*.db
+
+# Graphify outputs are regenerated locally from source.
+graphify-out/
+.graphify_cache/
+.graphify_labels.json*
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary fixture regeneration
+tmp/

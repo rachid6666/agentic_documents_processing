@@ -1,0 +1,23 @@
+{
+  "finding_id": "finding_example_heading",
+  "document_id": "doc_example_contract",
+  "revision_id": "rev_example_extracted_v1",
+  "code": "HEADING_HIERARCHY_INVALID",
+  "category": "structure",
+  "severity": "warning",
+  "status": "open",
+  "message": "The heading level conflicts with the numbered section hierarchy.",
+  "evidence": [
+    {
+      "evidence_id": "ev_example_finding",
+      "block_ids": ["blk_example_heading"],
+      "section_ids": [],
+      "source_fragment_ids": ["frag_example_heading"],
+      "excerpt": "### 1. Definitions",
+      "rationale": "The section number and surrounding hierarchy establish a level-2 heading."
+    }
+  ],
+  "validator_version": "example-validator-v1",
+  "created_at": "2026-11-28T09:11:00Z",
+  "resolution": null
+}

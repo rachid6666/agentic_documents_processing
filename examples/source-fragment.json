@@ -1,0 +1,32 @@
+{
+  "fragment_id": "frag_example_heading",
+  "document_id": "doc_example_contract",
+  "page_index": 0,
+  "printed_page_label": "1",
+  "page_frame": {
+    "width_pt": 612.0,
+    "height_pt": 792.0,
+    "rotation_degrees": 0,
+    "origin": "top_left",
+    "unit": "pt"
+  },
+  "bbox": {
+    "x0": 54.0,
+    "y0": 72.0,
+    "x1": 420.0,
+    "y1": 96.0
+  },
+  "mapping_precision": "exact",
+  "source_block_id": "blk_example_heading",
+  "text_excerpt": "1. Definitions",
+  "original_coordinates": {
+    "provider": "example-extractor",
+    "coordinate_system": "extractor_top_left",
+    "unit": "pt",
+    "raw_bbox": [54.0, 72.0, 420.0, 96.0],
+    "raw_payload": {
+      "page": 0
+    }
+  },
+  "metadata": {}
+}

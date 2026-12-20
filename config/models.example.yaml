@@ -1,0 +1,87 @@
+# Copy/override for local development. This file contains no credentials.
+# OpenAI: default correction. DeepSeek: public experiments. Qwen: local Ollama.
+schema_version: "1.0.0"
+# Context numbers are project request ceilings. Verify model/deployment capability
+# before raising them. max_context_tokens is the configured operator ceiling.
+default_profile: openai
+final_profile: openai
+profiles:
+  - profile_id: openai
+    display_name: OpenAI GPT-5.4 mini
+    provider: openai
+    model_id: gpt-5.4-mini
+    endpoint_env: OPENAI_API_BASE_URL
+    api_key_env: OPENAI_API_KEY
+    allowed_data_classifications: [public, internal]
+    requested_context_tokens: 32768
+    max_context_tokens: 400000
+    input_token_budget: 24000
+    output_token_budget: 8000
+    reasoning_effort: "none"
+    timeout_seconds: 180
+    max_concurrency: 1
+    max_retries: 1
+    data_residency: unspecified
+    allowed_endpoint_hosts: [api.openai.com]
+    enabled: true
+    notes: Standard OpenAI API routing. Confidential documents require a separately configured EU deployment and matching regional pricing.
+
+  - profile_id: deepseek_public
+    display_name: DeepSeek public-document experiment
+    provider: deepseek
+    model_id: deepseek-flash
+    endpoint_env: DEEPSEEK_API_BASE_URL
+    api_key_env: DEEPSEEK_API_KEY
+    allowed_data_classifications: [public]
+    requested_context_tokens: 32768
+    max_context_tokens: 65536
+    input_token_budget: 24000
+    output_token_budget: 8000
+    timeout_seconds: 180
+    max_concurrency: 1
+    max_retries: 1
+    data_residency: public_only
+    enabled: true
+    notes: Experimental only; never send internal or confidential documents.
+
+  - profile_id: qwen_local
+    display_name: Qwen3 4B via local Ollama
+    provider: ollama
+    model_id: qwen3:4b
+    endpoint_env: OLLAMA_BASE_URL
+    allowed_data_classifications: [public, internal, confidential]
+    requested_context_tokens: 8192
+    max_context_tokens: 8192
+    input_token_budget: 6000
+    output_token_budget: 2000
+    timeout_seconds: 300
+    max_concurrency: 1
+    max_retries: 1
+    data_residency: local
+    allowed_endpoint_hosts: [localhost, 127.0.0.1, "::1", host.docker.internal]
+    enabled: true
+    notes: Bounded-context development profile; hardware cost is excluded from API spend.
+
+  - profile_id: mistral_eu
+    display_name: Mistral approved EU deployment
+    provider: mistral
+    model_id: mistral-large-latest
+    endpoint_env: MISTRAL_API_BASE_URL
+    api_key_env: MISTRAL_API_KEY
+    allowed_data_classifications: [public, internal, confidential]
+    requested_context_tokens: 32768
+    max_context_tokens: 131072
+    input_token_budget: 24000
+    output_token_budget: 8000
+    timeout_seconds: 180
+    max_concurrency: 2
+    max_retries: 2
+    data_residency: eu
+    allowed_endpoint_hosts: [api.eu.mistral.ai]
+    enabled: true
+    notes: The endpoint and model ID are provisional until the client approves an EU deployment.
+
+metadata:
+  profile_examples_status: provisional
+  model_id_status: provisional
+  final_solution_requirement: OpenAI correction with local Docling PDF extraction

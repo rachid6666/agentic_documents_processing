@@ -1,0 +1,79 @@
+{
+  "call_id": "call_example_local",
+  "workflow_run_id": "run_example_v1",
+  "node_id": "correct_structure",
+  "document_id": "doc_example_contract",
+  "input_revision_id": "rev_example_extracted_v1",
+  "output_revision_id": "rev_example_corrected_v1",
+  "stage": "correction",
+  "provider": "ollama",
+  "model_id": "qwen3:4b",
+  "model_profile_id": "qwen_local",
+  "endpoint_label": "local-ollama",
+  "started_at": "2026-11-28T09:21:00Z",
+  "completed_at": "2026-11-28T09:21:04Z",
+  "latency_ms": 4000,
+  "retry_count": 0,
+  "status": "success",
+  "usage_basis": "actual",
+  "usage": {
+    "input_tokens": 1000,
+    "cached_input_tokens": 0,
+    "uncached_input_tokens": 1000,
+    "output_tokens": 500,
+    "reasoning_tokens": null,
+    "reasoning_accounting": "not_reported",
+    "provider_raw_usage": {}
+  },
+  "pricing": {
+    "pricing_catalog_version": "1.0.0",
+    "provider": "ollama",
+    "model_id": "qwen3:4b",
+    "status": "local_zero_api_spend",
+    "currency": "EUR",
+    "effective_date": "2026-11-28",
+    "source": "Project policy: local inference has zero API spend; hardware costs excluded.",
+    "input_per_million": "0",
+    "cached_input_per_million": "0",
+    "output_per_million": "0",
+    "reasoning_per_million": "0",
+    "hardware_cost_treatment": "excluded",
+    "unknown_reason": null
+  },
+  "cost": {
+    "known": true,
+    "basis": "local_zero_api_spend",
+    "currency": "EUR",
+    "input_cost": "0",
+    "cached_input_cost": "0",
+    "output_cost": "0",
+    "reasoning_cost": "0",
+    "total_cost": "0",
+    "hardware_cost_treatment": "excluded",
+    "unknown_reason": null
+  },
+  "billing_status": "local_zero_api_spend",
+  "cache": {
+    "status": "not_applicable",
+    "cache_key_sha256": null,
+    "source_call_id": null
+  },
+  "metadata": {
+    "example": true
+  },
+  "processing": {
+    "pipeline_version": "0.1.0-foundation",
+    "config_version": "example-2026-11-28",
+    "provider": "ollama",
+    "model_id": "qwen3:4b",
+    "model_profile_id": "qwen_local",
+    "data_classification": "public",
+    "data_residency": "local",
+    "source_mapping_version": "1.0.0",
+    "parameters": {
+      "temperature": 0,
+      "example": true
+    },
+    "created_with": "example-payload"
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "$defs": {
+    "MappingPrecision": {
+      "enum": [
+        "exact",
+        "approximate",
+        "section_only",
+        "page_only",
+        "unresolved"
+      ],
+      "title": "MappingPrecision",
+      "type": "string"
+    },
+    "NumberingBasis": {
+      "enum": [
+        "source",
+        "inferred",
+        "unresolved",
+        "not_applicable"
+      ],
+      "title": "NumberingBasis",
+      "type": "string"
+    }
+  },
+  "$id": "https://example.invalid/agentic-doc-correction/section.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "block_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 3,
+        "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Block Ids",
+      "type": "array"
+    },
+    "child_section_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 3,
+        "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+        "type": "string"
+      },
+      "title": "Child Section Ids",
+      "type": "array"
+    },
+    "document_id": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "heading_block_id": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+      "title": "Heading Block Id",
+      "type": "string"
+    },
+    "level": {
+      "maximum": 6,
+      "minimum": 1,
+      "title": "Level",
+      "type": "integer"
+    },
+    "mapping_precision": {
+      "$ref": "#/$defs/MappingPrecision"
+    },
+    "numbering_basis": {
+      "$ref": "#/$defs/NumberingBasis",
+      "default": "not_applicable"
+    },
+    "numbering_label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Numbering Label"
+    },
+    "order_index": {
+      "minimum": 0,
+      "title": "Order Index",
+      "type": "integer"
+    },
+    "original_number": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Original Number"
+    },
+    "parent_section_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 3,
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Section Id"
+    },
+    "revision_id": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+      "title": "Revision Id",
+      "type": "string"
+    },
+    "section_id": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+      "title": "Section Id",
+      "type": "string"
+    },
+    "source_page_end": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Page End"
+    },
+    "source_page_start": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Page Start"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "unresolved_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unresolved Reason"
+    }
+  },
+  "required": [
+    "section_id",
+    "document_id",
+    "revision_id",
+    "title",
+    "level",
+    "order_index",
+    "block_ids",
+    "heading_block_id",
+    "mapping_precision"
+  ],
+  "title": "Section",
+  "type": "object"
+}

@@ -1,0 +1,73 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: correction
+      POSTGRES_USER: correction
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-development-only}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U correction]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --appendonly, "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      retries: 20
+  api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment: &backend
+      DATABASE_URL: postgresql+psycopg://correction:${POSTGRES_PASSWORD:-local-development-only}@postgres/correction
+      REDIS_URL: redis://redis:6379/0
+      JOB_BACKEND: rq
+      ARTIFACT_ROOT: /app/artifacts
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      EXTRACTION_BACKEND: docling
+      MODEL_PROFILE: ${MODEL_PROFILE:-openai}
+      HF_HOME: /app/artifacts/model-cache/huggingface
+    ports:
+      - 127.0.0.1:8000:8000
+    volumes:
+      - artifacts:/app/artifacts
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  worker:
+    build: .
+    command: [python, -m, agentic_doc_correction.worker]
+    env_file:
+      - path: .env
+        required: false
+    environment: *backend
+    volumes:
+      - artifacts:/app/artifacts
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      api:
+        condition: service_started
+  review:
+    build:
+      context: .
+      dockerfile: apps/review/Dockerfile
+    ports:
+      - 127.0.0.1:5173:5173
+    depends_on:
+      - api
+volumes:
+  postgres-data:
+  redis-data:
+  artifacts:
